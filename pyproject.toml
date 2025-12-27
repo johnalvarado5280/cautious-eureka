@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sarcastic-friend"
+version = "0.1.0"
+description = "A tiny dependency-free chatbot that replies like your sarcastic friend."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Cursor Agent"}]
+
+[project.scripts]
+sarcastic-friend = "sarcastic_friend.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
