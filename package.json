@@ -1,0 +1,33 @@
+{
+  "name": "ai-receptionist-retell-sked-verticle",
+  "version": "1.0.0",
+  "description": "AI receptionist integration for Innovative Chiropractic Health Center",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/johnalvarado5280/cautious-eureka.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/johnalvarado5280/cautious-eureka/issues"
+  },
+  "homepage": "https://github.com/johnalvarado5280/cautious-eureka#readme",
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "supertest": "^7.2.2",
+    "vitest": "^4.0.18"
+  }
+}

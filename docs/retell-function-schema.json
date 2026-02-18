@@ -1,0 +1,121 @@
+[
+  {
+    "name": "check_availability",
+    "description": "Check open appointment slots in Sked for Innovative Chiropractic Health Center.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "startDate": {
+          "type": "string",
+          "description": "ISO datetime start for search window."
+        },
+        "endDate": {
+          "type": "string",
+          "description": "ISO datetime end for search window."
+        },
+        "providerId": {
+          "type": "string",
+          "description": "Optional provider ID in Sked."
+        },
+        "serviceId": {
+          "type": "string",
+          "description": "Optional service ID in Sked."
+        }
+      },
+      "required": ["startDate"]
+    }
+  },
+  {
+    "name": "book_appointment",
+    "description": "Create an appointment in Sked and sync patient + appointment to Verticle.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "patient": {
+          "type": "object",
+          "properties": {
+            "firstName": { "type": "string" },
+            "lastName": { "type": "string" },
+            "phone": { "type": "string" },
+            "email": { "type": "string" },
+            "dateOfBirth": { "type": "string" },
+            "isNewPatient": { "type": "boolean" },
+            "insuranceProvider": { "type": "string" },
+            "notes": { "type": "string" }
+          },
+          "required": ["firstName", "lastName", "phone"]
+        },
+        "appointment": {
+          "type": "object",
+          "properties": {
+            "startTime": { "type": "string", "description": "ISO datetime" },
+            "durationMinutes": { "type": "number" },
+            "providerId": { "type": "string" },
+            "serviceId": { "type": "string" },
+            "visitType": { "type": "string" },
+            "reason": { "type": "string" }
+          },
+          "required": ["startTime"]
+        },
+        "call": {
+          "type": "object",
+          "properties": {
+            "callId": { "type": "string" },
+            "callSummary": { "type": "string" }
+          }
+        }
+      },
+      "required": ["patient", "appointment"]
+    }
+  },
+  {
+    "name": "reschedule_appointment",
+    "description": "Reschedule an existing appointment in Sked and Verticle.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "appointmentId": { "type": "string" },
+        "newAppointment": {
+          "type": "object",
+          "properties": {
+            "startTime": { "type": "string", "description": "ISO datetime" },
+            "durationMinutes": { "type": "number" },
+            "providerId": { "type": "string" },
+            "serviceId": { "type": "string" },
+            "visitType": { "type": "string" }
+          },
+          "required": ["startTime"]
+        },
+        "reason": { "type": "string" }
+      },
+      "required": ["appointmentId", "newAppointment"]
+    }
+  },
+  {
+    "name": "cancel_appointment",
+    "description": "Cancel an appointment in Sked and Verticle.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "appointmentId": { "type": "string" },
+        "reason": { "type": "string" }
+      },
+      "required": ["appointmentId"]
+    }
+  },
+  {
+    "name": "capture_message",
+    "description": "Create a patient call note in Verticle when no booking is requested.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "callSummary": { "type": "string" },
+        "priority": {
+          "type": "string",
+          "enum": ["low", "normal", "high"]
+        }
+      },
+      "required": ["callSummary"]
+    }
+  }
+]
